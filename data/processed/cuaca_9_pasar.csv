@@ -7425,6 +7425,7 @@ tanggal,pasar,curah_hujan_mm,suhu_avg,suhu_max,suhu_min
 2026-11-24,Pasar Sehat Soreang,12.9,24.0,28.7,21.8
 2026-11-24,Pasar Stasiun Majalaya,34.6,23.8,29.9,21.1
 2026-11-25,Pasar Baleendah,3.9,25.2,32.8,21.3
+2026-11-25,Pasar Banjaran,3.9,24.6,32.3,20.8
 2026-11-25,Pasar Baru Majalaya,11.6,23.9,31.5,20.8
 2026-11-25,Pasar Cileunyi,15.3,23.5,30.5,20.2
 2026-11-25,Pasar Ciwidey,7.1,21.7,27.5,18.3
@@ -7433,6 +7434,7 @@ tanggal,pasar,curah_hujan_mm,suhu_avg,suhu_max,suhu_min
 2026-11-25,Pasar Sehat Soreang,5.8,24.2,32.0,20.4
 2026-11-25,Pasar Stasiun Majalaya,11.6,23.9,31.5,20.8
 2026-11-26,Pasar Baleendah,8.0,24.9,29.1,22.1
+2026-11-26,Pasar Banjaran,8.0,24.4,28.5,21.6
 2026-11-26,Pasar Baru Majalaya,10.7,23.7,29.9,20.8
 2026-11-26,Pasar Cileunyi,12.6,23.3,28.8,20.5
 2026-11-26,Pasar Ciwidey,4.9,21.3,25.9,18.2
@@ -7441,6 +7443,7 @@ tanggal,pasar,curah_hujan_mm,suhu_avg,suhu_max,suhu_min
 2026-11-26,Pasar Sehat Soreang,8.5,23.9,27.9,20.8
 2026-11-26,Pasar Stasiun Majalaya,10.7,23.7,29.9,20.8
 2026-11-27,Pasar Baleendah,2.1,25.2,29.9,21.7
+2026-11-27,Pasar Banjaran,2.1,24.7,29.3,21.1
 2026-11-27,Pasar Baru Majalaya,8.1,23.9,28.8,20.7
 2026-11-27,Pasar Cileunyi,5.1,23.5,28.2,20.4
 2026-11-27,Pasar Ciwidey,1.3,21.8,26.2,18.5
@@ -7449,6 +7452,7 @@ tanggal,pasar,curah_hujan_mm,suhu_avg,suhu_max,suhu_min
 2026-11-27,Pasar Sehat Soreang,1.1,24.3,29.1,20.8
 2026-11-27,Pasar Stasiun Majalaya,8.1,23.9,28.8,20.7
 2026-11-28,Pasar Baleendah,6.4,24.8,30.6,20.8
+2026-11-28,Pasar Banjaran,6.4,24.3,30.0,20.3
 2026-11-28,Pasar Baru Majalaya,4.6,24.2,31.0,20.6
 2026-11-28,Pasar Cileunyi,8.1,23.8,30.3,20.1
 2026-11-28,Pasar Ciwidey,6.2,21.5,25.9,17.7
@@ -7456,3 +7460,11 @@ tanggal,pasar,curah_hujan_mm,suhu_avg,suhu_max,suhu_min
 2026-11-28,Pasar Sehat Cicalengka,5.8,23.5,30.2,20.1
 2026-11-28,Pasar Sehat Soreang,6.8,23.7,28.9,19.6
 2026-11-28,Pasar Stasiun Majalaya,4.6,24.2,31.0,20.6
+2026-11-29,Pasar Baleendah,4.5,25.1,29.5,22.1
+2026-11-29,Pasar Banjaran,4.5,24.6,29.0,21.6
+2026-11-29,Pasar Baru Majalaya,7.4,24.3,29.3,21.1
+2026-11-29,Pasar Ciwidey,3.3,21.5,26.3,19.1
+2026-11-29,Pasar Margahayu,3.4,24.8,29.1,22.1
+2026-11-29,Pasar Sehat Cicalengka,7.3,23.6,28.5,20.4
+2026-11-29,Pasar Sehat Soreang,3.4,24.0,28.2,21.3
+2026-11-29,Pasar Stasiun Majalaya,7.4,24.3,29.3,21.1
