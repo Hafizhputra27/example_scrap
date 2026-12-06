@@ -1,0 +1,4 @@
+horizon,n_obs,mae_chronos,mae_persistence,mae_lightgbm,rasio_chronos_persistence,rasio_chronos_lightgbm,rasio_hari_berubah,dm_vs_persistence,p_vs_persistence,dm_vs_lightgbm,p_vs_lightgbm,fold_chronos_menang,cakupan_q10_q90_harga,p_holm_vs_persistence
+1,44726,726.6679,476.7615,732.7528,1.5242,0.9917,0.9879,-36.6266,0.0,0.6656,0.5063,0,0.9056,0.0
+3,42742,1255.7126,999.0439,1420.2863,1.2569,0.8841,0.9784,-23.5163,0.0,5.2548,0.0,0,0.8617,0.0
+7,45930,1996.6586,1707.3511,2430.3641,1.1694,0.8215,0.966,-7.9854,0.0,3.3684,0.0009,0,0.8316,0.0

@@ -41,8 +41,18 @@ df_clean["harga"] = pd.to_numeric(df_clean["harga"], errors="coerce")
 # supaya grid harian tetap utuh untuk perhitungan lag/rolling di feature_engineering.
 # ponytail: median-ratio band, ganti ke filter per-(pasar,komoditas) kalau ada pasar yang
 # level harganya konsisten beda jauh dari pasar lain.
-median_kom = df_clean.groupby("komoditas")["harga"].transform("median")
-tidak_masuk_akal = ~df_clean["harga"].between(median_kom * 0.25, median_kom * 4) & df_clean["harga"].notna()
+# Median KAUSAL: hanya memakai harga dari tanggal SEBELUM baris itu (expanding median per
+# komoditas, di-shift per tanggal), supaya batas tidak "mengintip" harga hari-hari sesudahnya
+# termasuk jendela uji. Sebelum ada >= MIN_OBS harga historis, batas keras 500-500.000 yang
+# berlaku (assert di bawah).
+MIN_OBS = 30
+df_clean = df_clean.sort_values(["tanggal", "pasar", "komoditas"]).reset_index(drop=True)
+em = df_clean.groupby("komoditas")["harga"].transform(lambda s: s.expanding(min_periods=MIN_OBS).median())
+prev = em.groupby(df_clean["komoditas"]).shift(1)
+median_kom = prev.groupby([df_clean["komoditas"], df_clean["tanggal"]]).transform("first")
+batas_historis = df_clean["harga"].between(median_kom * 0.25, median_kom * 4) | median_kom.isna()
+batas_keras = df_clean["harga"].between(500, 500_000)
+tidak_masuk_akal = ~(batas_historis & batas_keras) & df_clean["harga"].notna()
 print(f"Harga tidak masuk akal di-NaN-kan: {tidak_masuk_akal.sum()} baris")
 df_clean.loc[tidak_masuk_akal, "harga"] = pd.NA
 df_clean["harga"] = pd.to_numeric(df_clean["harga"], errors="coerce")
