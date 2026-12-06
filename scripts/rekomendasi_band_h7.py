@@ -31,6 +31,12 @@ df = pd.read_csv(DATA_PROCESSED / "dataset_fitur_h7.csv", parse_dates=["tanggal"
 df["delta_pct_7hr"] = (df["harga_target"] - df["harga"]) / df["harga"] * 100
 df["dekat_lebaran"] = df["hari_ke_lebaran_target"].between(-7, 21)
 
+# Band dihitung HANYA dari data latih: cutoff sama dengan train_model_horizon.py (60 hari
+# terakhir ditahan), supaya cakupan band pada 60 hari itu jujur (bukan "melihat jawabannya").
+cutoff = df["tanggal_target"].max() - pd.Timedelta(days=60)
+uji = df[df["tanggal_target"] > cutoff]
+df = df[df["tanggal_target"] <= cutoff]
+
 def hitung_band(group):
     return pd.Series({
         "n": len(group),
@@ -58,8 +64,15 @@ band_all["lebar_band"] = band_all["p90"] - band_all["p10"]
 
 output_path = MODELS_DIR / "band_rekomendasi_7hari.csv"
 band_all.to_csv(output_path, index=False)
-print(f"Band tersimpan ke {output_path}")
+print(f"Band tersimpan ke {output_path} (data latih s/d target {cutoff.date()}, n={len(df)})")
 print(band_all[["komoditas", "kondisi", "n", "p10", "median", "p90", "lebar_band"]].round(1).to_string(index=False))
+
+
+# Cakupan p10-p90 pada 60 hari uji yang tidak dipakai membentuk band
+_b = band_all.set_index(["komoditas", "kondisi"])
+_u = uji.assign(kondisi=uji["dekat_lebaran"].map({True: "dekat_lebaran", False: "normal"}))
+_u = _u.join(_b[["p10", "p90"]], on=["komoditas", "kondisi"]).dropna(subset=["p10", "p90"])
+print(f"Cakupan p10-p90 pada uji: {_u['delta_pct_7hr'].between(_u['p10'], _u['p90']).mean():.3f} (n={len(_u)})")
 
 
 def rekomendasi(komoditas, harga_sekarang, dekat_lebaran=False):
