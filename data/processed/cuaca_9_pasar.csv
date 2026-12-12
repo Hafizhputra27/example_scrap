@@ -7551,6 +7551,7 @@ tanggal,pasar,curah_hujan_mm,suhu_avg,suhu_max,suhu_min
 2026-12-08,Pasar Sehat Soreang,2.6,23.7,29.0,19.3
 2026-12-08,Pasar Stasiun Majalaya,5.7,24.3,29.9,20.6
 2026-12-09,Pasar Baleendah,6.5,24.8,29.4,21.9
+2026-12-09,Pasar Banjaran,6.5,24.3,28.8,21.4
 2026-12-09,Pasar Baru Majalaya,7.2,24.6,31.0,21.2
 2026-12-09,Pasar Cileunyi,11.4,24.2,30.4,20.9
 2026-12-09,Pasar Ciwidey,7.4,21.4,25.9,18.8
@@ -7559,6 +7560,7 @@ tanggal,pasar,curah_hujan_mm,suhu_avg,suhu_max,suhu_min
 2026-12-09,Pasar Sehat Soreang,3.4,23.7,28.3,21.0
 2026-12-09,Pasar Stasiun Majalaya,7.2,24.6,31.0,21.2
 2026-12-10,Pasar Baleendah,6.1,24.7,29.5,20.9
+2026-12-10,Pasar Banjaran,6.1,24.2,29.0,20.4
 2026-12-10,Pasar Baru Majalaya,17.5,24.2,30.9,20.9
 2026-12-10,Pasar Cileunyi,15.5,23.9,30.6,20.4
 2026-12-10,Pasar Ciwidey,4.3,21.1,25.8,17.9
@@ -7566,3 +7568,12 @@ tanggal,pasar,curah_hujan_mm,suhu_avg,suhu_max,suhu_min
 2026-12-10,Pasar Sehat Cicalengka,19.4,23.7,30.5,20.2
 2026-12-10,Pasar Sehat Soreang,4.2,23.6,28.2,19.6
 2026-12-10,Pasar Stasiun Majalaya,17.5,24.2,30.9,20.9
+2026-12-11,Pasar Baleendah,4.0,25.4,29.4,22.0
+2026-12-11,Pasar Banjaran,4.0,24.9,28.9,21.5
+2026-12-11,Pasar Baru Majalaya,2.3,25.0,30.5,21.1
+2026-12-11,Pasar Cileunyi,8.0,24.5,30.2,21.2
+2026-12-11,Pasar Ciwidey,7.1,21.5,25.4,18.4
+2026-12-11,Pasar Margahayu,2.5,25.2,29.0,22.0
+2026-12-11,Pasar Sehat Cicalengka,2.9,24.3,29.9,20.4
+2026-12-11,Pasar Sehat Soreang,2.5,24.3,28.2,21.2
+2026-12-11,Pasar Stasiun Majalaya,2.3,25.0,30.5,21.1
