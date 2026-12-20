@@ -24,5 +24,5 @@ for varian in ('l1','l2'):
             o['pasar']=o.pasar.astype(str); o['komoditas']=o.komoditas.astype(str)
             o['pred']=test.harga.to_numpy()+delta; o['h']=h; o['fold']=fold; o['lam']=lam; o['gate']=gate; o['aktif']=aktif
             rows.append(o); print(varian,h,fold,len(test),lam,gate,round(aktif,3),flush=True)
-    pd.concat(rows).to_pickle(f'wf_pred_{varian}.pkl')
+    pd.concat(rows).to_pickle(str(OUT/f'wf_pred_{varian}.pkl'))
 print('done')

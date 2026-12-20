@@ -4,7 +4,7 @@ sys.path.insert(0,str(BASE/'scripts'))
 import numpy as np, pandas as pd
 from scipy import stats
 import evaluasi_signifikansi as es
-P=pd.read_pickle('wf_pred.pkl'); L1=pd.read_pickle('wf_pred_l1.pkl'); L2=pd.read_pickle('wf_pred_l2.pkl')
+P=pd.read_pickle(str(OUT/'wf_pred.pkl')); L1=pd.read_pickle(str(OUT/'wf_pred_l1.pkl')); L2=pd.read_pickle(str(OUT/'wf_pred_l2.pkl'))
 key=['pasar','komoditas','tanggal','h','fold']
 M=P.merge(L1[key+['pred']].rename(columns={'pred':'p_l1'}),on=key,how='left').merge(L2[key+['pred','lam','gate','aktif']].rename(columns={'pred':'p_l2'}),on=key,how='left')
 print('baris tanpa l1/l2:',M.p_l1.isna().sum(),M.p_l2.isna().sum(), len(M))
@@ -29,4 +29,4 @@ Pl=pd.DataFrame(pool); print(Pl.round(4).T.to_string())
 for k in ('lgbm','l1fitur','l2gate'):
     s=M.groupby(['h','komoditas','pasar']).apply(lambda g:(g['ae_'+k].mean()<g.ae_b.mean()))
     print(k,'deret menang',s.groupby('h').sum().to_dict())
-pd.to_pickle(dict(T=T,Pl=Pl,M=M),'R_var.pkl')
+pd.to_pickle(dict(T=T,Pl=Pl,M=M),str(OUT/'R_var.pkl'))

@@ -11,4 +11,4 @@ for h in (1,3,7):
         m=ew.latih(tr[kol],tr.harga_target-tr.harga,{'objective':'regression_l1'})
         o=te[['pasar','komoditas','tanggal','harga','harga_target']].copy(); o['pred']=te.harga.to_numpy()+m.predict(te[kol]); o['h']=h; o['fold']=fold
         o['pasar']=o.pasar.astype(str); o['komoditas']=o.komoditas.astype(str); rows.append(o); print(h,fold,flush=True)
-pd.concat(rows).to_pickle('wf_pred_l1pure.pkl')
+pd.concat(rows).to_pickle(str(OUT/'wf_pred_l1pure.pkl'))

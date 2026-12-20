@@ -52,4 +52,4 @@ T=pd.concat(rows).dropna(subset=['p10','p90']); T['dalam']=T.delta.between(T.p10
 T['wk']=T.lebar+10*np.maximum(T.p10-T.delta,0)+10*np.maximum(T.delta-T.p90,0)
 print('WF-window band gabungan n',len(T),'cakupan',T.dalam.mean().round(4),'lebar',T.lebar.mean().round(2),'wk',T.wk.mean().round(2),'persen nol',round(1-T.ub.mean(),4),
  'berubah n',int(T.ub.sum()),'cak',T[T.ub].dalam.mean().round(4),'lebar',T[T.ub].lebar.mean().round(2),'wk',T[T.ub].wk.mean().round(2),'tetap n',int((~T.ub).sum()),'wk',T[~T.ub].wk.mean().round(2),'lebar0',int((T.lebar==0).sum()))
-pd.to_pickle(dict(R0=R0,Bf=Bf,W4=W4,Tband=T[['komoditas','pasar','tanggal','tanggal_target','delta','p10','p90','dalam','lebar','wk']]),'R_fold0.pkl')
+pd.to_pickle(dict(R0=R0,Bf=Bf,W4=W4,Tband=T[['komoditas','pasar','tanggal','tanggal_target','delta','p10','p90','dalam','lebar','wk']]),str(OUT/'R_fold0.pkl'))

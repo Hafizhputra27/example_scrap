@@ -7,7 +7,7 @@ from scipy import stats
 import evaluasi_signifikansi as es
 import lightgbm as lgb
 
-P=pd.read_pickle('wf_pred.pkl')
+P=pd.read_pickle(str(OUT/'wf_pred.pkl'))
 P['ae_m']=(P.harga_target-P.pred).abs(); P['ae_b']=(P.harga_target-P.harga).abs()
 P['seri']=P.komoditas+' | '+P.pasar
 R={}
@@ -114,4 +114,4 @@ SP=pd.DataFrame(sp); print(SP.round(4).to_string())
 W=S[S.model_lebih_baik].merge(RG[(RG.fold==4)][['h','seri','s_h']],on=['h','seri'])
 print(W[['h','seri','mae_m','mae_b','rMAE','s_h']].round(3).to_string())
 R['C1']=C1; R['C1p']=C1p; R['DM']=DM; R['K']=K; R['S']=S; R['FB2']=FB2; R['RG']=RG; R['SP']=SP; R['W']=W
-pd.to_pickle(R,'R_main.pkl')
+pd.to_pickle(R,str(OUT/'R_main.pkl'))
