@@ -7,7 +7,7 @@
 - Lock itu berasal dari CI Linux x86_64, Python 3.12. LightGBM bisa menghasilkan pohon berbeda
   lintas platform (selisih MAE 3-7% menurut catatan di lock).
 - ETS/ARIMA: statsforecast 2.1.1 di venv terpisah. Tidak dijalankan ulang.
-- Urutan yang dijalankan: `build_dataset_horizon.py 7`, lalu `hitung_ulang/` a1, wf, an_band, an_main.
+- Urutan yang dijalankan: `build_dataset_horizon.py 7`, lalu `hitung_ulang/` a1, wf, an_band, an_main, an3.
 
 ## Lingkungan lain (Mac sebelumnya, python 3.14.5 tanpa venv)
 - chronos-forecasting dan torch: tidak ditemukan di mesin ini.
@@ -23,21 +23,28 @@
 | Rasio MAE LightGBM/persistence H+1 | 1,511 | 1,495 | -0,016 | Tidak cocok |
 | Rasio MAE H+3 | 1,423 | 1,404 | -0,019 | Tidak cocok |
 | Rasio MAE H+7 | 1,418 | 1,406 | -0,012 | Tidak cocok |
-| Band p10-p90: n | 45.930 | 45.704 | -226 | Tidak cocok |
-| Band: cakupan | 0,8727 | 0,8697 | -0,0030 | Tidak cocok |
-| Band: lebar | 22,95% | 22,93% | -0,02 | Tidak cocok (hampir) |
-| Band: Winkler | 36,22 | 36,35 | +0,13 | Tidak cocok |
+| Band jendela walk-forward (`an3.py`): n | 45.930 | 45.930 | 0 | Cocok |
+| Band: cakupan | 0,8727 | 0,8727 | 0 | Cocok |
+| Band: lebar | 22,95% | 22,95% | 0 | Cocok |
+| Band: Winkler | 36,22 | 36,22 | 0 | Cocok |
 
-Rasio MAE adalah `rasio_pooled` dari `an_main.py`. Selisihnya konsisten kecil (0,8-1,3%) dan arahnya
-sama di tiga horizon. Kesimpulan kualitatif (model kalah dari persistence di semua horizon) tidak berubah.
+### Rasio MAE
+Di macOS arm64 dengan Python 3.12, rasio MAE LightGBM vs persistence adalah 1,495 / 1,404 / 1,406
+(H+1/H+3/H+7), dibanding acuan Linux x86_64 1,511 / 1,423 / 1,418. Selisih sekitar 1% disebabkan
+platform atau versi paket (dugaan, tidak diuji terpisah). Seed sudah tetap (`random_state=42`).
+Kesimpulan tidak berubah: model kalah dari persistence di semua horizon.
 
-### Penyebab yang paling mungkin (belum diuji)
-- **Rasio MAE:** platform (macOS arm64 vs Linux x86_64 asal lock) dan/atau versi paket di
-  lingkungan analisis asli yang tidak sama dengan lock. Seed sudah tetap (`random_state=42`), jadi
-  seed bukan kandidat utama. Dugaan, belum diuji.
-- **Band n:** `an_band.py` memakai `dataset_fitur_h7.csv` yang dibangun ulang lewat
-  `build_dataset_horizon.py` (154.516 baris). Jumlah baris uji H+7 di `wf.py` adalah 45.930,
-  sedangkan di `an_band.py` 45.704. Selisih 226 baris, kemungkinan dari `dropna(delta)` atau
-  perbedaan snapshot `data/processed` pada branch ini dibanding data beku analisis. Belum ditelusuri.
-- Cakupan, lebar, dan Winkler ikut bergeser karena n berbeda; tidak diperbaiki.
-- Path: tidak jadi penyebab; semua path sudah diarahkan ke repo ini.
+### Band p10-p90: dua skrip, dua konvensi
+- Angka naskah (n = 45.930) berasal dari `an3.py`, memakai jendela walk-forward.
+- `an_band.py` memakai konvensi lama (akhir fold = tanggal anchor terakhir) sehingga
+  n = 45.704, cakupan 0,8697, lebar 22,93%, Winkler 36,35. Ini bukan galat hitung ulang; jangan
+  dipakai sebagai angka naskah.
+
+### Pemetaan keluaran ke skrip
+| Keluaran | Skrip |
+|---|---|
+| Band per fold | `an3.py` |
+| Fold Lebaran band | `an3.py` |
+| Band jendela walk-forward gabungan | `an3.py` |
+| Band konvensi lama (anchor terakhir) | `an_band.py` |
+| Rasio MAE, DM, Holm/BH, Spearman | `an_main.py` |
