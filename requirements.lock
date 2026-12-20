@@ -1,3 +1,5 @@
+# Catatan: lock ini TIDAK mencakup ETS/ARIMA. Pembanding itu memakai statsforecast 2.1.1
+# di venv terpisah (scripts/hitung_ulang/sf_run13.py). Chronos/torch juga di luar lock ini.
 # Kunci versi: persis yang dipasang CI refresh mingguan 2026-12-06 (run 47600573142,
 # Linux x86_64, Python 3.12) saat menghasilkan model tersimpan commit 0ff2bfa.
 # Pasang: pip install -r requirements.lock. Perbarui sengaja, jangan otomatis, lalu laporkan

@@ -1,0 +1,8 @@
+Skrip hitung ulang untuk naskah JISEBI (20 Des 2026). Path di dalamnya masih path lingkungan analisis
+(/home/claude/analysis, /tmp); sesuaikan ke struktur repo example_scrap sebelum di-commit.
+wf.py, wf_var.py, wf_l1pure.py : walk-forward LightGBM, varian L1/gate, L1 murni
+an_main.py, an2.py, an3.py     : DM, Holm/BH, Spearman, seasonal naive, per deret
+an_band.py                     : rentang p10-p90 pada jendela walk-forward (n=45.930)
+sf_run13.py, an_sf13.py        : ETS/ARIMA origin tiap 13 hari (statsforecast 2.1.1, venv terpisah)
+a1-a4.py                       : data beku, hash, kosong per komoditas/deret, 15 deret statis
+piv.csv                        : pivot harga (tanggal x komoditas|pasar) untuk statsforecast
